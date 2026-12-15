@@ -1,6 +1,5 @@
 import React, {useState, useEffect, useRef } from "react";
 import { useChatStore } from "../store/useChatStore";
-import { useGroupStore } from "../store/useGroupStore";
 import MessageInput from "./MessageInput";
 import ChatHeader from "./ChatHeader";
 import MessageSkeleton from "./skeletons/MessageSkeleton";
@@ -24,7 +23,7 @@ const ChatContainer = () => {
   
 const [showGroupProfile, setShowGroupProfile] = useState(false);
 
-
+  console.log( groupMessages)
 
   const messagesEndRef = useRef(null);
   const isGroup = !!selectedGroup;

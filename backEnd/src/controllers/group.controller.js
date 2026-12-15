@@ -65,6 +65,7 @@ export const sendGroupMessage = async (req, res) => {
         io.to(socketId).emit("newGroupMessage", message);
       });
     });
+    
 
     res.status(201).json(message);
   } catch (error) {

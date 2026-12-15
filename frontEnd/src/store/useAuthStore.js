@@ -12,6 +12,8 @@ export const useAuthStore = create((set,get)=>({
     isCheckingAuth:true,
     isVerifying:false,
     onlineUsers:[],
+    isRequestingEmailChange: false,
+    isVerifyingEmailChange: false,
     socket:null,
     checkAuth: async()=>{
         try {
@@ -70,11 +72,40 @@ export const useAuthStore = create((set,get)=>({
             toast.error(error?.response?.data?.message||"something went wrong")
         }
     },
+
+    requestEmailChange: async (newEmail) => {
+        set({ isRequestingEmailChange: true });
+        try {
+            const res = await axiosInstance.post("/auth/request-email-change", { newEmail });
+            toast.success(res?.data?.message || "OTP sent to new email");
+            return { success: true };
+        } catch (error) {
+            toast.error(error?.response?.data?.message || "something went wrong");
+            return { success: false };
+        } finally {
+            set({ isRequestingEmailChange: false });
+        }
+    },
+    
+    verifyEmailChange: async (otp) => {
+        set({ isVerifyingEmailChange: true });
+        try {
+            const res = await axiosInstance.post("/auth/verify-email-change", { otp });
+            set({ authUser: res.data });
+            toast.success("Email updated successfully");
+            return { success: true };
+        } catch (error) {
+            toast.error(error?.response?.data?.message || "Invalid OTP");
+            return { success: false };
+        } finally {
+            set({ isVerifyingEmailChange: false });
+        }
+    },
+
     login:async(data)=>{
         set({isLoggingIn:true})
         try {
             const res = await axiosInstance.post("/auth/login",data)
-            console.log(res)
             set({authUser:res.data})
             toast.success("Logged in successfully")
             get().connectSocket()
@@ -86,6 +117,7 @@ export const useAuthStore = create((set,get)=>({
             set({isLoggingIn:false})
         }
     },
+
     uploadProfile:async(data)=>{
         set({isUpdatingProfile:true})
         try {
@@ -100,6 +132,7 @@ export const useAuthStore = create((set,get)=>({
             set({isUpdatingProfile:false})
         }
     },
+    
     connectSocket: () => {
         const { authUser } = get();
         if (!authUser || get().socket) return;

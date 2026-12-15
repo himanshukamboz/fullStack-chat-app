@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
-import { Eye, EyeOff, Loader2, Lock, Mail, MessageSquare, User } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  MessageSquare,
+  User,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
 import AuthImagePattern from "../components/AuthImagePattern";
@@ -20,29 +28,30 @@ const SignUpPage = () => {
   const validateForm = () => {
     if (!formData.fullName.trim()) return toast.error("Full name is required");
     if (!formData.email.trim()) return toast.error("Email is required");
-    if (!/\S+@\S+\.\S+/.test(formData.email)) return toast.error("Invalid email format");
+    if (!/\S+@\S+\.\S+/.test(formData.email))
+      return toast.error("Invalid email format");
     if (!formData.password) return toast.error("Password is required");
-    if (formData.password.length < 6) return toast.error("Password must be at least 6 characters");
+    if (formData.password.length < 6)
+      return toast.error("Password must be at least 6 characters");
 
     return true;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+
     const success = validateForm();
     if (success !== true) return;
-  
+
     const res = await signup(formData);
-    console.log(res)
+    console.log(res);
     if (res?.success) {
-      setShowOtpModal(true); 
+      setShowOtpModal(true);
     }
   };
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 mt-5">
-      
       {/* left side */}
       <div className="max-h-screen flex flex-col justify-center items-center px-6 py-8 sm:p-12">
         <div className="w-full max-w-md space-y-6">
@@ -56,7 +65,9 @@ const SignUpPage = () => {
                 <MessageSquare className="size-6 text-primary" />
               </div>
               <h1 className="text-2xl font-bold mt-2">Create Account</h1>
-              <p className="text-base-content/60">Get started with your free account</p>
+              <p className="text-base-content/60">
+                Get started with your free account
+              </p>
             </div>
           </div>
 
@@ -74,7 +85,9 @@ const SignUpPage = () => {
                   className={`input input-bordered w-full pl-10 focus:outline-none`}
                   placeholder="John Doe"
                   value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, fullName: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -92,7 +105,9 @@ const SignUpPage = () => {
                   className={`input input-bordered w-full pl-10 focus:outline-none`}
                   placeholder="you@example.com"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                 />
               </div>
             </div>
@@ -110,7 +125,9 @@ const SignUpPage = () => {
                   className={`input input-bordered w-full pl-10 focus:outline-none`}
                   placeholder="••••••••"
                   value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
                 />
                 <button
                   type="button"
@@ -126,7 +143,11 @@ const SignUpPage = () => {
               </div>
             </div>
 
-            <button type="submit" className="btn btn-primary w-full" disabled={isSigningUp}>
+            <button
+              type="submit"
+              className="btn btn-primary w-full"
+              disabled={isSigningUp}
+            >
               {isSigningUp ? (
                 <>
                   <Loader2 className="size-5 animate-spin" />
@@ -147,7 +168,6 @@ const SignUpPage = () => {
             </p>
           </div>
         </div>
-        
       </div>
 
       {/* right side */}
@@ -156,10 +176,12 @@ const SignUpPage = () => {
         title="Join our community"
         subtitle="Connect with friends, share moments, and stay in touch with your loved ones."
       />
-      {showOtpModal && <VerifyOtpPage 
-        email={formData.email}
-        onClose={() => setShowOtpModal(false)}/>
-      }
+      {showOtpModal && (
+        <VerifyOtpPage
+          email={formData.email}
+          onClose={() => setShowOtpModal(false)}
+        />
+      )}
     </div>
   );
 };

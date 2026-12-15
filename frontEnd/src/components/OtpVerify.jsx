@@ -3,9 +3,11 @@ import { Loader2, Mail } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuthStore } from "../store/useAuthStore";
 
-const VerifyOtpPage = ({ email, onClose }) => {
+const OtpVerify = ({ email, onClose, mode = "signup" }) => {
   const [otp, setOtp] = useState("");
-  const { verifyOtp, isVerifying } = useAuthStore();
+  const { verifyOtp, isVerifying, verifyEmailChange, isVerifyingEmailChange } = useAuthStore();
+
+  const loading = mode === "signup" ? isVerifying : isVerifyingEmailChange;
 
   const handleVerify = async (e) => {
     e.preventDefault();
@@ -14,10 +16,13 @@ const VerifyOtpPage = ({ email, onClose }) => {
       return toast.error("Enter valid 6-digit OTP");
     }
 
-    const res = await verifyOtp({ email, otp });
+    const res =
+      mode === "signup"
+        ? await verifyOtp({ email, otp })
+        : await verifyEmailChange(otp);
 
     if (res?.success) {
-      onClose(); 
+      onClose();
     }
   };
 
@@ -31,7 +36,9 @@ const VerifyOtpPage = ({ email, onClose }) => {
               <Mail className="text-primary" />
             </div>
           </div>
-          <h2 className="text-xl font-bold">Verify Email</h2>
+          <h2 className="text-xl font-bold">
+            {mode === "signup" ? "Verify Email" : "Verify New Email"}
+          </h2>
           <p className="text-sm text-base-content/60">
             OTP sent to {email}
           </p>
@@ -47,8 +54,8 @@ const VerifyOtpPage = ({ email, onClose }) => {
             className="input input-bordered w-full text-center text-lg tracking-widest mb-4"
           />
 
-          <button className="btn btn-primary w-full" disabled={isVerifying}>
-            {isVerifying ? (
+          <button className="btn btn-primary w-full" disabled={loading}>
+            {loading ? (
               <>
                 <Loader2 className="animate-spin size-5" />
                 Verifying...
@@ -70,4 +77,4 @@ const VerifyOtpPage = ({ email, onClose }) => {
   );
 };
 
-export default VerifyOtpPage;
+export default OtpVerify;

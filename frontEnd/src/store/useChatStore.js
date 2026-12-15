@@ -212,6 +212,7 @@ export const useChatStore = create((set, get) => ({
       console.log(error);
     }
   },
+
   getUnreadCounts: async () => {
     try {
       const res = await axiosInstance.get("/messages/unread-counts");
@@ -233,6 +234,7 @@ export const useChatStore = create((set, get) => ({
       console.log(error);
     }
   },
+
   sendTyping: ()=>{
     const socket = useAuthStore.getState().socket;
     const {selectedUser} = get()
@@ -243,6 +245,7 @@ export const useChatStore = create((set, get) => ({
       receiverId:selectedUser._id
     })
   },
+
   sendStopTyping: ()=>{
     const socket = useAuthStore.getState().socket;
     const { selectedUser } = get();
@@ -252,6 +255,7 @@ export const useChatStore = create((set, get) => ({
       receiverId: selectedUser._id,
     });
   },
+  
   sendGroupTyping: () => {
     const socket = useAuthStore.getState().socket;
     const { selectedGroup } = get();
@@ -443,7 +447,6 @@ export const useChatStore = create((set, get) => ({
     });
 
     socket.on("userGroupTyping", ({ userId, groupId }) => {
-      console.log("UserGroupTyping event",userId,groupId)
       set((state) => {
         const current = state.groupUsersTyping[groupId] || [];
         return {
@@ -519,7 +522,7 @@ export const useChatStore = create((set, get) => ({
   }
   ,
   setSelectedGroup: async (group) => {
-    set({ selectedGroup: group, selectedUser: null }); // clear selectedUser too
+    set({ selectedGroup: group, selectedUser: null }); 
     if (!group) return;
     set((state) => {
       const updated = { ...state.unreadCounts, group: { ...state.unreadCounts.group } };

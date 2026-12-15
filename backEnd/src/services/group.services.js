@@ -2,7 +2,6 @@ import Group from "../models/group.model.js";
 import GroupMessage from "../models/groupMessage.model.js";
 import cloudinary from "../lib/cloudinary.js";
 import Chat from "../models/chat.model.js"
-import { removeMember } from "../controllers/group.controller.js";
 export const createGroupService = async (name, members, creatorId) => {
   const group = await Group.create({
     name,

@@ -1,4 +1,4 @@
-import { signupService,loginService,updateProfileService,verifyOtpService } from "../services/index.js";
+import { signupService,loginService,updateProfileService,verifyOtpService,requestEmailChangeService,verifyEmailChangeService } from "../services/index.js";
 import { generateToken } from "../lib/utils.js";
 
 export const signup = async (req, res) => {
@@ -70,10 +70,10 @@ export const logout = (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { profilePic } = req.body;
+    const { profilePic, name, removeImage } = req.body;
     const userId = req.user._id;
 
-    const updatedUser = await updateProfileService(userId, profilePic);
+    const updatedUser = await updateProfileService(userId, profilePic, name, email, removeImage);
 
     return res.status(200).json(updatedUser);
 
@@ -86,10 +86,50 @@ export const updateProfile = async (req, res) => {
   }
 };
 
+export const requestEmailChange = async (req, res) => {
+  try {
+    const { newEmail } = req.body;
+    const userId = req.user._id;
+
+    if (!newEmail) {
+      return res.status(400).json({ message: "New email is required" });
+    }
+
+    const result = await requestEmailChangeService(userId, newEmail);
+    return res.status(200).json(result);
+
+  } catch (error) {
+    console.log("Error in requestEmailChange controller:", error);
+    return res.status(400).json({
+      message: error.message || "Failed to request email change",
+    });
+  }
+};
+
+export const verifyEmailChange = async (req, res) => {
+  try {
+    const { otp } = req.body;
+    const userId = req.user._id;
+
+    if (!otp) {
+      return res.status(400).json({ message: "OTP is required" });
+    }
+
+    const updatedUser = await verifyEmailChangeService(userId, otp);
+    return res.status(200).json(updatedUser);
+
+  } catch (error) {
+    console.log("Error in verifyEmailChange controller:", error);
+    return res.status(400).json({
+      message: error.message || "Failed to verify email change",
+    });
+  }
+};
 
 export const checkAuth = (req, res) => {
   try {
-    return res.status(200).json(req.user);
+    const { _id, fullName, email, profilePic } = req.user;
+    return res.status(200).json({ _id, fullName, email, profilePic });
 
   } catch (error) {
     console.log("Error in checkAuth controller:", error);

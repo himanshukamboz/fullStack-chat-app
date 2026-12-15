@@ -24,7 +24,6 @@ io.on("connection",async(socket)=>{
         }
         userSocketMap[userId].push(socket.id);
     }
-    console.log(userSocketMap[userId])
     if (userId) {
 
         const pendingMessages = await Message.find({

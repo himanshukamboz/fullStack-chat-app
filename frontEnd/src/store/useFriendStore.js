@@ -207,7 +207,6 @@ export const useFriendStore = create((set, get) => ({
         friends: state.friends.filter((f) => String(f._id) !== removedUserId),
       }));
     
-      // NEW: also remove the private chat from chatList
       useChatStore.setState((state) => ({
         chatList: state.chatList.filter(
           (chat) => !(chat.type === "private" && String(chat.user?._id) === removedUserId)

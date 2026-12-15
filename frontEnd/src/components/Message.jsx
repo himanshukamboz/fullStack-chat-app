@@ -91,6 +91,11 @@ const Message = ({ message, prevMessage, selectedUser, isGroup = false }) => {
             {message.status === "read" && <span className="text-blue-500">✓✓</span>}
           </span>
         )}
+        {isMine && isGroup && (
+          <span className="text-xs ml-2 opacity-70">
+            {message.status === "sent" && "✓"}
+          </span>
+        )}
       </div>
     </>
   );
