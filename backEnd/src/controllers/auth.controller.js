@@ -70,7 +70,7 @@ export const logout = (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { profilePic, name, removeImage } = req.body;
+    const { profilePic, name, removeImage, email } = req.body;
     const userId = req.user._id;
 
     const updatedUser = await updateProfileService(userId, profilePic, name, email, removeImage);
