@@ -1,13 +1,15 @@
 import {Server} from "socket.io"
+import dotenv from "dotenv";
 import http from "http"
 import express from "express"
 import Message from "../models/message.model.js";
 const app = express()
+dotenv.config();
 const server = http.createServer(app)
 
 const io = new Server(server,{
     cors:{
-        origin:["http://localhost:5173"]
+        origin:[process.env.CLIENT_URL]
     }
 })
 
